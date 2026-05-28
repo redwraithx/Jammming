@@ -19,7 +19,7 @@ const SearchBar = ({onSearch}) => {
                 value={term} 
                 onChange={handleTermChange}
              />
-            <button className="SearchButton" onClick={handleSearch}>SEARCH</button>
+            <button className="SearchButton" onClick={handleSearch} >SEARCH</button>
         </div>
     );
 
