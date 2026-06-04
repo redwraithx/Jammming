@@ -57,7 +57,7 @@ The UI logic isolates concerns across a modular component
     ### A. Go to the Spotify Developer Dashboard and log in.
     ### B. Click Create Web API Application and obtain your unique Client ID.
     ### C. In the application settings on the dashboard, explicitly add this exact URL under Redirect URIs:
-        ```localURL: [http://127.0.0.1:5173/](http://127.0.0.1:5173/)```
+        localURL: [http://127.0.0.1:5173/](http://127.0.0.1:5173/)
     ### D. Open your local project directory, copy the root/.env.example and rename it to .env. now open: root/.env/ and input your token in the CLIENT_ID and your Redirect URI values so that it matches what you have on Spotify's Dashboard:
         example:
             const CLIENT_ID = '7589b398a83f99b9c9086567878a9ba98ca';
@@ -70,6 +70,8 @@ The UI logic isolates concerns across a modular component
 
     ### Open your browser and navigate to the redirect uri your using such as: http://127.0.0.1:5173/ to begin syncing playlists!
 
+---
+
 ## How it Works Under the Hood
 ### Technical Note on Authorization:
 Because this application runs stricly on the client side without a dedicated backend database server, it uses the Authorization Code Flow with PKCE.
@@ -79,6 +81,8 @@ When a user clicks Login, the app generates a unique cryptographic code challeng
 Upon a successful login handshake, Spotify returns a security code via the URL parameters.
 
 The app immediately consumes that string on initialization, wipes the address bar clean via window.histroy, and trades it behind the scenes for an authenticated session token.
+
+---
 
 ## Contributing:
 Feel free to fork this project, open feature branches, and submit Pull Requests. For major architectural changes, please open an issue first to discuss what you would like to change.
