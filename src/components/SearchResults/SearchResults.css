@@ -7,6 +7,11 @@
   box-shadow: 0 4px 2px 2px #000000;
 }
 
+.SearchResults h2 {
+    padding-bottom: .4rem;
+    border-bottom: 1px solid #6f6f6f;
+}
+
 ::-webkit-scrollbar {
     width: 0px;
     background: transparent;

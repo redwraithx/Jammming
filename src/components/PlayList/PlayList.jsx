@@ -10,7 +10,7 @@ const PlayList = ({playlistName, playlistTracks, onNameChange, onRemove, onSave}
 
     return (
         <div className="Playlist">
-            <input onChange={handleNameChange} value={playlistName} />
+            <input className="Playlist-name" onChange={handleNameChange} value={playlistName} />
             <TrackList
                 tracks={playlistTracks}
                 isRemoval={true}

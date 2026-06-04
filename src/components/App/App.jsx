@@ -5,7 +5,6 @@ import PlayList from '../PlayList/PlayList';
 import SearchBar from '../SearchBar/SearchBar';
 import SearchResults from '../SearchResults/SearchResults';
 
-// Import our modern PKCE auth utilities and data handlers
 import { 
     redirectToSpotifyLogin, 
     fetchAccessTokenWithCode, 
@@ -87,10 +86,10 @@ useEffect(() => {
 
     return (
         <div className="App-container">
-            <header className="App-header">
-                <h1>Ja<span className="highlight">mmm</span>ing</h1>
+            <header className="App-header-container">
+                <h1>Ja<span className="site-name">mmm</span>ing</h1>
                 {token && (
-                    <button className="logout-btn" onClick={logout}>
+                    <button className="logout-button" onClick={logout}>
                         Disconnect Spotify
                     </button>
                 )}
@@ -101,7 +100,7 @@ useEffect(() => {
                 {!token ? (
                     <div className="login-container">
                         <p>Connect your Spotify account to start building and saving custom playlists.</p>
-                        <button className="login-btn" onClick={redirectToSpotifyLogin}>
+                        <button className="login-button" onClick={redirectToSpotifyLogin}>
                             Login with Spotify
                         </button>
                     </div>

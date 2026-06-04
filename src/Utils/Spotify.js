@@ -48,7 +48,7 @@ export const redirectToSpotifyLogin = async () => {
   window.localStorage.setItem('spotify_code_verifier', codeVerifier);
 
   const params = {
-    response_type: 'code', // Fixes the "must be code" error!
+    response_type: 'code', 
     client_id: CLIENT_ID,
     scope: SCOPES.join(' '),
     code_challenge_method: 'S256',
@@ -100,6 +100,7 @@ export const fetchAccessTokenWithCode = async (code) => {
   }
 };
 
+
 // --- Core API Data Requests (Unchanged Logic) ---
 
 export const searchSpotify = async (term, token) => {
@@ -134,32 +135,59 @@ export const searchSpotify = async (term, token) => {
   }
 };
 
+
+
 export const savePlaylistCall = async (name, trackUris, token) => {
-  if (!name || !trackUris.length || !token) 
-    return;
+  if (!name || !trackUris.length || !token) return;
 
-  const headers = { Authorization: `Bearer ${token}` };
-  
   try {
-    const userResponse = await fetch('https://api.get_user_profile.com', { headers });
-    const userData = await userResponse.json();
-    const userId = userData.id;
-
-    const playlistResponse = await fetch(`https://api.spotify.com/v1/users/${userId}/playlists`, {
-      headers: { ...headers, 'Content-Type': 'application/json' },
+    // Create the new playlist directly using the unified '/me' endpoint
+    const playlistResponse = await fetch('https://api.spotify.com/v1/me/playlists', {
       method: 'POST',
-      body: JSON.stringify({ name: name })
+      headers: { 
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ 
+        name: name,
+        public: false
+      })
     });
+    
+    if (!playlistResponse.ok) {
+      const errBody = await playlistResponse.json().catch(() => ({}));
+      console.error("Playlist Creation Error Details:", errBody);
+      
+      throw new Error(`Failed to create playlist: ${playlistResponse.status}`);
+    }
+    
     const playlistData = await playlistResponse.json();
     const playlistId = playlistData.id;
 
-    await fetch(`https://api.spotify.com/v1/playlists/${playlistId}/tracks`, {
-      headers: { ...headers, 'Content-Type': 'application/json' },
+    // Add the tracks using the updated '/items' endpoint
+    const addTracksResponse = await fetch(`https://api.spotify.com/v1/playlists/${playlistId}/items`, {
       method: 'POST',
-      body: JSON.stringify({ uris: trackUris })
+      headers: { 
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ 
+        uris: trackUris 
+      })
     });
+
+    if (!addTracksResponse.ok) {
+      const errBody = await addTracksResponse.json().catch(() => ({}));
+      console.error("Adding Tracks Error Details:", errBody);
+
+      throw new Error(`Failed to add tracks to playlist: ${addTracksResponse.status}`);
+    }
+    
+    console.log(`Playlist "${name}" saved to Spotify successfully!`);
   } 
   catch (error) {
     console.error("Error saving playlist:", error);
+
+    throw error; 
   }
 };
